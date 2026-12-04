@@ -1,8 +1,8 @@
 /** @type {import("pliny/config").PlinyConfig } */
 const siteMetadata = {
-  title: 'Justin\'s Blog',
+  title: "Justin's Blog",
   author: 'Justin Ji',
-  headerTitle: 'Justin\'s Page',
+  headerTitle: "Justin's Page",
   description: 'Pearls of questionable wisdom.',
   language: 'en-us',
   theme: 'system', // system, dark or light
@@ -28,7 +28,7 @@ const siteMetadata = {
     // Please add your .env file and modify it according to your selection
     provider: 'buttondown',
   },
-  
+
   search: {
     provider: 'kbar', // kbar or algolia
     kbarConfig: {
