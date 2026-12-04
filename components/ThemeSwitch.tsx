@@ -15,41 +15,53 @@ import {
 const Sun = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 20 20"
-    fill="currentColor"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={1.6}
+    strokeLinecap="round"
+    strokeLinejoin="round"
     className="group:hover:text-gray-100 h-6 w-6"
   >
-    <path
-      fillRule="evenodd"
-      d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"
-      clipRule="evenodd"
-    />
+    {/* hand-drawn sun: lumpy overshooting circle + uneven rays */}
+    <path d="M10.4 7.9c-2.3.6-3.7 2.9-3.2 5.2.5 2.4 2.8 3.8 5.1 3.3 2.3-.5 3.8-2.6 3.4-4.9-.4-2.3-2.4-4-4.8-3.7-1 .1-1.9.6-2.6 1.3" />
+    <path d="M9.2 11.7c0 1.3.8 2.5 2 3" strokeWidth={1} />
+    <path d="M11.7 2.4c.2 1 .2 2.1.1 3.1M12.4 18.8c0 .8.1 1.8-.1 2.7M2.5 12.3c1-.2 2-.1 3 0M18.7 11.6c.8.1 1.7.2 2.7 0M5.1 4.9c.7.5 1.4 1.4 2 2.1M17 16.6c.5.6 1.2 1.4 2.1 2.1M19.1 5.6c-.6.4-1.4 1.1-2 1.8M6.9 17.1c-.5.5-1.1 1.1-1.6 1.9" />
   </svg>
 )
 const Moon = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 20 20"
-    fill="currentColor"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth={1.6}
+    strokeLinecap="round"
+    strokeLinejoin="round"
     className="group:hover:text-gray-100 h-6 w-6"
   >
-    <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
+    {/* hand-drawn crescent with an overshooting tip and a little sparkle */}
+    <path d="M13.4 3.1C8.3 2.6 4 6.4 3.8 11.6c-.3 5 3.4 9.1 8.4 9.3 3.7.2 7-1.9 8.6-5-.9.4-1.9.6-2.9.6-4.2 0-7.5-3.4-7.4-7.6.1-2.5 1.3-4.6 3.1-5.9-.6.1-1.2.3-1.8.6" />
+    <path d="M6.3 11.8c.1 3.2 2.3 5.9 5.3 6.7" strokeWidth={1} />
+    <path d="M18.6 3.8c-.1 1 .1 2.1 0 3.1M17.1 5.4c1-.1 2.1.1 3.1 0" strokeWidth={1.3} />
   </svg>
 )
 const Monitor = () => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 20 20"
+    viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="2"
+    strokeWidth={1.6}
     strokeLinecap="round"
     strokeLinejoin="round"
     className="group:hover:text-gray-100 h-6 w-6"
   >
-    <rect x="3" y="3" width="14" height="10" rx="2" ry="2"></rect>
-    <line x1="7" y1="17" x2="13" y2="17"></line>
-    <line x1="10" y1="13" x2="10" y2="17"></line>
+    {/* hand-drawn monitor: wonky screen with overshooting corner, doubled neck */}
+    <path d="M6.2 4.1c4.4-.2 8.9-.5 13.3-.2.8.1 1.3.6 1.3 1.4.2 3 .1 5.9-.2 8.9-.1.8-.6 1.3-1.4 1.4-4.6.3-9.3.4-13.9.1-.8-.1-1.4-.6-1.4-1.4-.3-2.9-.2-5.8 0-8.8.1-.9.6-1.4 1.5-1.4 1.2 0 2.3.2 3.3.3" />
+    <path d="M5.9 12.4c-.1-1.6 0-3.3.2-4.9" strokeWidth={1} />
+    <path d="M11.5 15.8c.2 1.2 0 2.4.2 3.6M12.7 15.9c-.1 1.1.1 2.2-.1 3.4" strokeWidth={1.3} />
+    <path d="M7.4 19.9c3.1-.5 6.1-.3 9.2.1" />
   </svg>
 )
 const Blank = () => <svg className="h-6 w-6" />
@@ -65,7 +77,7 @@ const ThemeSwitch = () => {
     <div className="flex items-center">
       <Menu as="div" className="relative inline-block text-left">
         <div className="hover:text-primary-500 dark:hover:text-primary-400 flex items-center justify-center">
-          <MenuButton aria-label="Theme switcher">
+          <MenuButton aria-label="Theme switcher" className="icon-wiggle">
             {mounted ? resolvedTheme === 'dark' ? <Moon /> : <Sun /> : <Blank />}
           </MenuButton>
         </div>

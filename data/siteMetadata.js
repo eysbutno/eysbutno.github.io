@@ -23,12 +23,6 @@ const siteMetadata = {
     },
   },
 
-  newsletter: {
-    // supports mailchimp, buttondown, convertkit, klaviyo, revue, emailoctopus, beehive
-    // Please add your .env file and modify it according to your selection
-    provider: 'buttondown',
-  },
-
   search: {
     provider: 'kbar', // kbar or algolia
     kbarConfig: {

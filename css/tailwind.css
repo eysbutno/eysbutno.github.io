@@ -36,7 +36,7 @@
   --color-gray-700: oklch(0.371 0 0);
   --color-gray-800: oklch(0.269 0 0);
   --color-gray-900: oklch(0.205 0 0);
-  --color-gray-950: oklch(0.145 0 0);
+  --color-gray-950: oklch(0.17 0 0);
 
   --font-hand: var(--font-excalifont), 'Comic Sans MS', cursive;
 
@@ -85,8 +85,12 @@
     --ink-600: oklch(0.708 0 0);
     --ink-700: oklch(0.87 0 0);
     --ink-800: oklch(0.922 0 0);
-    --ink-900: oklch(0.97 0 0);
-    --ink-950: oklch(0.985 0 0);
+    --ink-900: oklch(0.94 0 0);
+    --ink-950: oklch(0.955 0 0);
+
+    /* soften the brightest "whites" a hair in dark mode */
+    --color-gray-50: oklch(0.955 0 0);
+    --color-gray-100: oklch(0.94 0 0);
   }
 
   *,
@@ -170,7 +174,7 @@
       color: var(--color-gray-100);
       text-decoration-color: var(--color-gray-600);
     }
-    & :where(h1, h2, h3, h4, h5, h6) {
+    & :where(h1, h2, h3, h4, h5, h6, strong) {
       color: var(--color-gray-100);
     }
     & :where(code):not(pre code) {
@@ -408,4 +412,36 @@ input:-webkit-autofill:focus {
   .qmark {
     display: none;
   }
+}
+
+/* Hand-drawn wobbly underline for header nav links (inline SVG, see Header.tsx) */
+.hand-underline {
+  position: relative;
+}
+
+.hand-underline-svg {
+  position: absolute;
+  left: -3px;
+  bottom: -9px;
+  width: calc(100% + 6px);
+  height: 9px;
+  overflow: visible;
+  opacity: 0;
+  transition: opacity 150ms ease;
+  pointer-events: none;
+}
+
+.hand-underline:hover .hand-underline-svg,
+.hand-underline:focus-visible .hand-underline-svg {
+  opacity: 1;
+}
+
+/* Small playful tilt on header icon buttons */
+.icon-wiggle {
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.icon-wiggle:hover,
+.icon-wiggle:focus-visible {
+  transform: rotate(-12deg) scale(1.12);
 }

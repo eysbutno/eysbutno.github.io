@@ -16,15 +16,16 @@ const SearchButton = () => {
           xmlns="http://www.w3.org/2000/svg"
           fill="none"
           viewBox="0 0 24 24"
-          strokeWidth={1.5}
+          strokeWidth={1.6}
           stroke="currentColor"
-          className="hover:text-primary-500 dark:hover:text-primary-400 h-6 w-6 text-gray-900 dark:text-gray-100"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="icon-wiggle hover:text-primary-500 dark:hover:text-primary-400 h-6 w-6 text-gray-900 dark:text-gray-100"
         >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"
-          />
+          {/* hand-drawn magnifier: slightly lumpy, overshooting loop + wobbly handle */}
+          <path d="M9.4 3.9C5.6 4.8 3.1 8.2 3.5 12c.4 3.9 3.8 6.6 7.7 6.3 3.8-.3 6.9-3.5 6.6-7.5-.2-3.9-3.4-7-7.5-6.9-1.6.1-3 .6-4.2 1.5" />
+          <path d="M5.1 9.3c-.6 2.9.6 5.9 3.4 7.2" strokeWidth={1} />
+          <path d="M15.6 16.2c1.4 1.3 2.8 2.9 4.3 4.6M16.6 15.5c1.3 1.5 2.6 3 4 4.4" />
         </svg>
       </SearchButtonWrapper>
     )
