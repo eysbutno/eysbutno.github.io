@@ -2,7 +2,7 @@ import 'css/tailwind.css'
 import 'pliny/search/algolia.css'
 import 'remark-github-blockquote-alert/alert.css'
 
-import { Space_Grotesk } from 'next/font/google'
+import localFont from 'next/font/local'
 import { Analytics, AnalyticsConfig } from 'pliny/analytics'
 import { SearchProvider, SearchConfig } from 'pliny/search'
 import Header from '@/components/Header'
@@ -12,10 +12,21 @@ import siteMetadata from '@/data/siteMetadata'
 import { ThemeProviders } from './theme-providers'
 import { Metadata } from 'next'
 
-const space_grotesk = Space_Grotesk({
-  subsets: ['latin'],
+const heytea = localFont({
+  src: [
+    { path: './fonts/Heytea-Light.woff2', weight: '300', style: 'normal' },
+    { path: './fonts/Heytea-Regular.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/Heytea-DemiBold.woff2', weight: '600', style: 'normal' },
+  ],
   display: 'swap',
-  variable: '--font-space-grotesk',
+  variable: '--font-heytea',
+})
+
+const excalifont = localFont({
+  src: './fonts/Excalifont-Regular.woff2',
+  weight: '400',
+  display: 'swap',
+  variable: '--font-excalifont',
 })
 
 export const metadata: Metadata = {
@@ -64,7 +75,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang={siteMetadata.language}
-      className={`${space_grotesk.variable} scroll-smooth`}
+      className={`${heytea.variable} ${excalifont.variable} scroll-smooth`}
       suppressHydrationWarning
     >
       <link
@@ -88,13 +99,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <link
         rel="mask-icon"
         href={`${basePath}/static/favicons/safari-pinned-tab.svg`}
-        color="#5bbad5"
+        color="#171717"
       />
       <meta name="msapplication-TileColor" content="#000000" />
       <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fff" />
       <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000" />
       <link rel="alternate" type="application/rss+xml" href={`${basePath}/feed.xml`} />
-      <body className="bg-white pl-[calc(100vw-100%)] text-black antialiased dark:bg-gray-950 dark:text-white">
+      <body className="bg-white pl-[calc(100vw-100%)] font-light text-gray-900 antialiased dark:bg-gray-950 dark:text-gray-100">
         <ThemeProviders>
           <Analytics analyticsConfig={siteMetadata.analytics as AnalyticsConfig} />
           <SectionContainer>

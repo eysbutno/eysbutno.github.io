@@ -26,15 +26,15 @@
 }
 
 .code-line.inserted {
-  @apply bg-green-500/20;
+  @apply bg-white/10;
 }
 
 .code-line.deleted {
-  @apply bg-red-500/20;
+  @apply bg-black/40;
 }
 
 .highlight-line {
-  @apply border-primary-500 -mx-4 border-l-4 bg-gray-700/50;
+  @apply -mx-4 border-l-4 border-gray-400 bg-gray-700/50;
 }
 
 .line-number::before {
@@ -42,93 +42,68 @@
   content: attr(line);
 }
 
-/* Token styles */
-/**
- * MIT License
- * Copyright (c) 2018 Sarah Drasner
- * Sarah Drasner's[@sdras] Night Owl
- * Ported by Sara vieria [@SaraVieira]
- * Added by Souvik Mandal [@SimpleIndian]
- */
+/* Token styles: monochrome. Contrast comes from lightness, weight and italics, not hue. */
+.prose pre {
+  @apply border border-gray-800 bg-gray-900 text-gray-300;
+}
+
 .token.comment,
 .token.prolog,
-.token.cdata {
-  color: rgb(99, 119, 119);
-  font-style: italic;
-}
-
-.token.punctuation {
-  color: rgb(199, 146, 234);
-}
-
-.namespace {
-  color: rgb(178, 204, 214);
-}
-
-.token.deleted {
-  color: rgba(239, 83, 80, 0.56);
-  font-style: italic;
-}
-
-.token.symbol,
-.token.property {
-  color: rgb(128, 203, 196);
-}
-
-.token.tag,
-.token.operator,
-.token.keyword {
-  color: rgb(127, 219, 202);
-}
-
-.token.boolean {
-  color: rgb(255, 88, 116);
-}
-
-.token.number {
-  color: rgb(247, 140, 108);
-}
-
-.token.constant,
-.token.function,
-.token.builtin,
-.token.char {
-  color: rgb(130, 170, 255);
-}
-
-.token.selector,
+.token.cdata,
 .token.doctype {
-  color: rgb(199, 146, 234);
-  font-style: italic;
+  @apply text-gray-500 italic;
 }
 
-.token.attr-name,
-.token.inserted {
-  color: rgb(173, 219, 103);
-  font-style: italic;
+.token.punctuation,
+.token.operator {
+  @apply text-gray-500;
+}
+
+.token.keyword,
+.token.tag,
+.token.boolean,
+.token.important,
+.token.atrule,
+.token.selector {
+  @apply font-semibold text-white;
+}
+
+.token.function,
+.token.class-name,
+.token.builtin {
+  @apply text-gray-100 underline decoration-gray-600 decoration-1 underline-offset-2;
 }
 
 .token.string,
+.token.char,
 .token.url,
-.token.entity,
-.language-css .token.string,
-.style .token.string {
-  color: rgb(173, 219, 103);
-}
-
-.token.class-name,
-.token.atrule,
-.token.attr-value {
-  color: rgb(255, 203, 139);
-}
-
 .token.regex,
-.token.important,
-.token.variable {
-  color: rgb(214, 222, 235);
+.token.attr-value,
+.token.entity {
+  @apply text-gray-400 italic;
 }
 
-.token.important,
+.token.number,
+.token.constant,
+.token.symbol {
+  @apply text-gray-200;
+}
+
+.token.property,
+.token.attr-name,
+.token.variable,
+.namespace {
+  @apply text-gray-300;
+}
+
+.token.deleted {
+  @apply text-gray-500 line-through;
+}
+
+.token.inserted {
+  @apply text-gray-100;
+}
+
 .token.bold {
   font-weight: bold;
 }

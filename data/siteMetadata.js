@@ -2,8 +2,8 @@
 const siteMetadata = {
   title: 'Justin\'s Blog',
   author: 'Justin Ji',
-  headerTitle: 'Justin\'s Blog',
-  description: 'A mix of dumb thoughts, coding stuff, and pictures.',
+  headerTitle: 'Justin\'s Page',
+  description: 'Pearls of questionable wisdom.',
   language: 'en-us',
   theme: 'system', // system, dark or light
   siteUrl: 'https://eysbutno.github.io',

@@ -9,7 +9,7 @@ import TableWrapper from './TableWrapper'
 export const components: MDXComponents = {
   Image,
   TOCInline,
-  a: CustomLink,
+  a: (props) => <CustomLink arrow {...props} />,
   pre: Pre,
   table: TableWrapper,
   BlogNewsletterForm,

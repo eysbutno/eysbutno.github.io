@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import Link from '@/components/Link'
 import Tag from '@/components/Tag'
 import siteMetadata from '@/data/siteMetadata'
@@ -10,13 +11,115 @@ export default function Home({ posts }) {
   return (
     <>
       <div className="divide-y divide-gray-200 dark:divide-gray-700">
-        <div className="space-y-2 pt-6 pb-8 md:space-y-5">
-          <h1 className="text-3xl leading-9 font-extrabold tracking-tight text-gray-900 sm:text-4xl sm:leading-10 md:text-6xl md:leading-14 dark:text-gray-100">
-            Latest
+        <div className="pt-8 pb-12 text-center md:pt-14 md:pb-16">
+          <h1 className="font-hand hero-title text-[clamp(1.75rem,7vw,3.5rem)] leading-tight text-balance text-gray-900 dark:text-gray-100">
+            pearls of{' '}
+            <span className="relative inline-block">
+              questionable
+              <svg
+                aria-hidden="true"
+                className="scribble"
+                viewBox="0 0 300 24"
+                preserveAspectRatio="none"
+              >
+                <path
+                  pathLength={1}
+                  d="M4 12 q 9 -9 18 0 t 18 0 t 18 0 t 18 0 t 18 0 t 18 0 t 18 0 t 18 0 t 18 0 t 18 0 t 18 0 t 18 0 t 18 0 t 18 0 t 18 0 t 18 0"
+                />
+              </svg>
+              <span
+                aria-hidden="true"
+                className="qmark"
+                style={
+                  {
+                    left: '-14%',
+                    top: '-30%',
+                    '--r': '-18deg',
+                    fontSize: '0.5em',
+                    '--i': 0,
+                  } as CSSProperties
+                }
+              >
+                ?
+              </span>
+              <span
+                aria-hidden="true"
+                className="qmark"
+                style={
+                  {
+                    left: '22%',
+                    top: '-62%',
+                    '--r': '10deg',
+                    fontSize: '0.38em',
+                    '--i': 1,
+                  } as CSSProperties
+                }
+              >
+                ?
+              </span>
+              <span
+                aria-hidden="true"
+                className="qmark"
+                style={
+                  {
+                    left: '62%',
+                    top: '-58%',
+                    '--r': '-8deg',
+                    fontSize: '0.45em',
+                    '--i': 2,
+                  } as CSSProperties
+                }
+              >
+                ?
+              </span>
+              <span
+                aria-hidden="true"
+                className="qmark"
+                style={
+                  {
+                    left: '99%',
+                    top: '-34%',
+                    '--r': '16deg',
+                    fontSize: '0.55em',
+                    '--i': 3,
+                  } as CSSProperties
+                }
+              >
+                ?
+              </span>
+              <span
+                aria-hidden="true"
+                className="qmark"
+                style={
+                  {
+                    left: '104%',
+                    top: '52%',
+                    '--r': '-10deg',
+                    fontSize: '0.35em',
+                    '--i': 4,
+                  } as CSSProperties
+                }
+              >
+                ?
+              </span>
+              <span
+                aria-hidden="true"
+                className="qmark"
+                style={
+                  {
+                    left: '-11%',
+                    top: '58%',
+                    '--r': '12deg',
+                    fontSize: '0.35em',
+                    '--i': 5,
+                  } as CSSProperties
+                }
+              >
+                ?
+              </span>
+            </span>{' '}
+            wisdom
           </h1>
-          <p className="text-lg leading-7 text-gray-500 dark:text-gray-400">
-            {siteMetadata.description}
-          </p>
         </div>
         <ul className="divide-y divide-gray-200 dark:divide-gray-700">
           {!posts.length && 'No posts found.'}
@@ -28,14 +131,14 @@ export default function Home({ posts }) {
                   <div className="space-y-2 xl:grid xl:grid-cols-4 xl:items-baseline xl:space-y-0">
                     <dl>
                       <dt className="sr-only">Published on</dt>
-                      <dd className="text-base leading-6 font-medium text-gray-500 dark:text-gray-400">
+                      <dd className="text-sm leading-6 font-light tracking-wide text-gray-500 uppercase dark:text-gray-400">
                         <time dateTime={date}>{formatDate(date, siteMetadata.locale)}</time>
                       </dd>
                     </dl>
                     <div className="space-y-5 xl:col-span-3">
                       <div className="space-y-6">
                         <div>
-                          <h2 className="text-2xl leading-8 font-bold tracking-tight">
+                          <h2 className="text-2xl leading-8 font-semibold tracking-tight">
                             <Link
                               href={`/blog/${slug}`}
                               className="text-gray-900 dark:text-gray-100"
