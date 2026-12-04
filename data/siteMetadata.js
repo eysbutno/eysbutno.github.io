@@ -2,7 +2,7 @@
 const siteMetadata = {
   title: "Justin's Blog",
   author: 'Justin Ji',
-  headerTitle: "Justin's Page",
+  headerTitle: "justin's page",
   description: 'Pearls of questionable wisdom.',
   language: 'en-us',
   theme: 'system', // system, dark or light

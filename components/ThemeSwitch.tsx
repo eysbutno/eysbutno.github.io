@@ -1,150 +1,75 @@
 'use client'
 
-import { Fragment, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTheme } from 'next-themes'
-import {
-  Menu,
-  MenuButton,
-  MenuItem,
-  MenuItems,
-  Radio,
-  RadioGroup,
-  Transition,
-} from '@headlessui/react'
 
-const Sun = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth={1.6}
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className="group:hover:text-gray-100 h-6 w-6"
-  >
-    {/* hand-drawn sun: lumpy overshooting circle + uneven rays */}
-    <path d="M10.4 7.9c-2.3.6-3.7 2.9-3.2 5.2.5 2.4 2.8 3.8 5.1 3.3 2.3-.5 3.8-2.6 3.4-4.9-.4-2.3-2.4-4-4.8-3.7-1 .1-1.9.6-2.6 1.3" />
-    <path d="M9.2 11.7c0 1.3.8 2.5 2 3" strokeWidth={1} />
-    <path d="M11.7 2.4c.2 1 .2 2.1.1 3.1M12.4 18.8c0 .8.1 1.8-.1 2.7M2.5 12.3c1-.2 2-.1 3 0M18.7 11.6c.8.1 1.7.2 2.7 0M5.1 4.9c.7.5 1.4 1.4 2 2.1M17 16.6c.5.6 1.2 1.4 2.1 2.1M19.1 5.6c-.6.4-1.4 1.1-2 1.8M6.9 17.1c-.5.5-1.1 1.1-1.6 1.9" />
-  </svg>
-)
-const Moon = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth={1.6}
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className="group:hover:text-gray-100 h-6 w-6"
-  >
-    {/* hand-drawn crescent with an overshooting tip and a little sparkle */}
-    <path d="M13.4 3.1C8.3 2.6 4 6.4 3.8 11.6c-.3 5 3.4 9.1 8.4 9.3 3.7.2 7-1.9 8.6-5-.9.4-1.9.6-2.9.6-4.2 0-7.5-3.4-7.4-7.6.1-2.5 1.3-4.6 3.1-5.9-.6.1-1.2.3-1.8.6" />
-    <path d="M6.3 11.8c.1 3.2 2.3 5.9 5.3 6.7" strokeWidth={1} />
-    <path d="M18.6 3.8c-.1 1 .1 2.1 0 3.1M17.1 5.4c1-.1 2.1.1 3.1 0" strokeWidth={1.3} />
-  </svg>
-)
-const Monitor = () => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth={1.6}
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    className="group:hover:text-gray-100 h-6 w-6"
-  >
-    {/* hand-drawn monitor: wonky screen with overshooting corner, doubled neck */}
-    <path d="M6.2 4.1c4.4-.2 8.9-.5 13.3-.2.8.1 1.3.6 1.3 1.4.2 3 .1 5.9-.2 8.9-.1.8-.6 1.3-1.4 1.4-4.6.3-9.3.4-13.9.1-.8-.1-1.4-.6-1.4-1.4-.3-2.9-.2-5.8 0-8.8.1-.9.6-1.4 1.5-1.4 1.2 0 2.3.2 3.3.3" />
-    <path d="M5.9 12.4c-.1-1.6 0-3.3.2-4.9" strokeWidth={1} />
-    <path d="M11.5 15.8c.2 1.2 0 2.4.2 3.6M12.7 15.9c-.1 1.1.1 2.2-.1 3.4" strokeWidth={1.3} />
-    <path d="M7.4 19.9c3.1-.5 6.1-.3 9.2.1" />
-  </svg>
-)
-const Blank = () => <svg className="h-6 w-6" />
-
+// A doodled on/off switch: the knob is a sun that rolls to the right and turns into a moon.
+// Styles live in css/tailwind.css (.sketch-switch).
 const ThemeSwitch = () => {
   const [mounted, setMounted] = useState(false)
-  const { theme, setTheme, resolvedTheme } = useTheme()
+  // Only animate the knob after a click, so on page load it just appears in its current state.
+  const [animate, setAnimate] = useState(false)
+  const { resolvedTheme, setTheme } = useTheme()
 
-  // When mounted on client, now we can show the UI
   useEffect(() => setMounted(true), [])
 
+  const dark = mounted && resolvedTheme === 'dark'
+
   return (
-    <div className="flex items-center">
-      <Menu as="div" className="relative inline-block text-left">
-        <div className="hover:text-primary-500 dark:hover:text-primary-400 flex items-center justify-center">
-          <MenuButton aria-label="Theme switcher" className="icon-wiggle">
-            {mounted ? resolvedTheme === 'dark' ? <Moon /> : <Sun /> : <Blank />}
-          </MenuButton>
-        </div>
-        <Transition
-          as={Fragment}
-          enter="transition ease-out duration-100"
-          enterFrom="transform opacity-0 scale-95"
-          enterTo="transform opacity-100 scale-100"
-          leave="transition ease-in duration-75"
-          leaveFrom="transform opacity-100 scale-100"
-          leaveTo="transform opacity-0 scale-95"
-        >
-          <MenuItems className="ring-opacity-5 absolute right-0 z-50 mt-2 w-32 origin-top-right divide-y divide-gray-100 rounded-md bg-white ring-1 shadow-lg ring-black focus:outline-hidden dark:bg-gray-800">
-            <RadioGroup value={theme} onChange={setTheme}>
-              <div className="p-1">
-                <Radio value="light">
-                  <MenuItem>
-                    {({ focus }) => (
-                      <button
-                        className={`${focus ? 'bg-gray-100 dark:bg-gray-700' : ''} group flex w-full items-center rounded-md px-2 py-2 text-sm`}
-                      >
-                        <div className="mr-2">
-                          <Sun />
-                        </div>
-                        Light
-                      </button>
-                    )}
-                  </MenuItem>
-                </Radio>
-                <Radio value="dark">
-                  <MenuItem>
-                    {({ focus }) => (
-                      <button
-                        className={`${
-                          focus ? 'bg-gray-100 dark:bg-gray-700' : ''
-                        } group flex w-full items-center rounded-md px-2 py-2 text-sm`}
-                      >
-                        <div className="mr-2">
-                          <Moon />
-                        </div>
-                        Dark
-                      </button>
-                    )}
-                  </MenuItem>
-                </Radio>
-                <Radio value="system">
-                  <MenuItem>
-                    {({ focus }) => (
-                      <button
-                        className={`${
-                          focus ? 'bg-gray-100 dark:bg-gray-700' : ''
-                        } group flex w-full items-center rounded-md px-2 py-2 text-sm`}
-                      >
-                        <div className="mr-2">
-                          <Monitor />
-                        </div>
-                        System
-                      </button>
-                    )}
-                  </MenuItem>
-                </Radio>
-              </div>
-            </RadioGroup>
-          </MenuItems>
-        </Transition>
-      </Menu>
-    </div>
+    <button
+      type="button"
+      role="switch"
+      aria-checked={dark}
+      aria-label="Dark mode"
+      onClick={() => {
+        setAnimate(true)
+        setTheme(dark ? 'light' : 'dark')
+      }}
+      className={`sketch-switch hover:text-primary-500 dark:hover:text-primary-400 flex items-center text-gray-900 dark:text-gray-100 ${
+        dark ? 'is-dark' : ''
+      } ${animate ? 'is-animated' : ''} ${mounted ? '' : 'invisible'}`}
+    >
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 48 26"
+        className="h-7 w-12"
+        fill="none"
+        stroke="currentColor"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        {/* wobbly pill track, overshooting where the pen started */}
+        <path
+          strokeWidth={1.5}
+          d="M8.6 3.4c10.5-.6 21.3-.5 31.8.1 4.4.3 6.4 4.2 6.1 9.5-.3 5-2.9 8.5-7.3 8.7-10.6.4-21.3.6-31.8 0C3.4 21.4 1.4 17.6 1.6 12.7 1.8 7.4 4.2 3.8 8.7 3.3c1.1-.1 2.2 0 3.3.2"
+        />
+        <path strokeWidth={0.8} d="M4.4 15.6c.3 2 1.3 3.5 3 4.2" />
+        {/* stars, only at night */}
+        <g className="sketch-switch-stars" strokeWidth={1.1}>
+          <path d="M10.1 8.4v2.9M8.7 9.9h2.9" />
+          <path d="M17.4 14.6v2.2M16.3 15.8h2.2" />
+          <path d="M8.6 16.6l.1.1" strokeWidth={1.6} />
+        </g>
+        <g className="sketch-switch-knob">
+          <path
+            strokeWidth={1.5}
+            d="M14.2 7.1c3.1.5 5.1 3.2 4.8 6.2-.3 3.2-3.1 5.4-6.2 5.1-3.1-.3-5.2-3-4.9-6 .3-2.9 2.7-5.1 5.6-5.2.9 0 1.7.2 2.4.6"
+          />
+          {/* sun rays */}
+          <path
+            className="sketch-switch-rays"
+            strokeWidth={1.2}
+            d="M20.8 13.1l1.7-.2M18.5 18.6l1.2 1.3M7.6 18.4l-1.3 1.3M5.3 13l-1.7.2M7.5 7.6l-1.2-1.4M18.4 7.4l1.3-1.2"
+          />
+          {/* moon shadow */}
+          <path
+            className="sketch-switch-crescent"
+            strokeWidth={1.2}
+            d="M16.1 8.4c-2.7.8-4.3 3.4-3.8 6.2.4 2 2 3.5 4 3.8"
+          />
+        </g>
+      </svg>
+    </button>
   )
 }
 

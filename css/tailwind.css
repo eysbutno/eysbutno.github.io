@@ -446,6 +446,60 @@ input:-webkit-autofill:focus {
   transform: rotate(-12deg) scale(1.12);
 }
 
+/* Hand-drawn light/dark switch (see ThemeSwitch.tsx): the knob rolls across the track,
+   its rays fade into a crescent and stars appear behind it. */
+.sketch-switch {
+  cursor: pointer;
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  &:hover,
+  &:focus-visible {
+    transform: rotate(-4deg);
+  }
+
+  & .sketch-switch-knob {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  /* transitions only once clicked (see ThemeSwitch.tsx), so page load doesn't animate */
+  &.is-animated {
+    & .sketch-switch-knob {
+      transition: transform 450ms cubic-bezier(0.34, 1.4, 0.64, 1);
+    }
+    & .sketch-switch-rays,
+    & .sketch-switch-crescent,
+    & .sketch-switch-stars {
+      transition: opacity 300ms ease;
+    }
+  }
+
+  & .sketch-switch-crescent,
+  & .sketch-switch-stars {
+    opacity: 0;
+  }
+
+  &.is-dark {
+    & .sketch-switch-knob {
+      transform: translateX(22px) rotate(300deg);
+    }
+    & .sketch-switch-rays {
+      opacity: 0;
+    }
+    & .sketch-switch-crescent,
+    & .sketch-switch-stars {
+      opacity: 1;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sketch-switch,
+  .sketch-switch.is-animated .sketch-switch-knob {
+    transition: none;
+  }
+}
+
 /* Hand-drawn horizontal rules (Tailwind utilities, so responsive variants work):
    hand-divide-y / hand-divide-y-0  -> like divide-y / divide-y-0
    hand-rule-b   / hand-rule-b-0    -> like border-b / border-b-0

@@ -11,7 +11,7 @@ const SearchButton = () => {
       siteMetadata.search.provider === 'algolia' ? AlgoliaButton : KBarButton
 
     return (
-      <SearchButtonWrapper aria-label="Search">
+      <SearchButtonWrapper aria-label="Search" className="flex items-center">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           fill="none"
@@ -20,7 +20,7 @@ const SearchButton = () => {
           stroke="currentColor"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="icon-wiggle hover:text-primary-500 dark:hover:text-primary-400 h-6 w-6 text-gray-900 dark:text-gray-100"
+          className="icon-wiggle hover:text-primary-500 dark:hover:text-primary-400 block h-6 w-6 -translate-y-px text-gray-900 dark:text-gray-100"
         >
           {/* hand-drawn magnifier: slightly lumpy, overshooting loop + wobbly handle */}
           <path d="M9.4 3.9C5.6 4.8 3.1 8.2 3.5 12c.4 3.9 3.8 6.6 7.7 6.3 3.8-.3 6.9-3.5 6.6-7.5-.2-3.9-3.4-7-7.5-6.9-1.6.1-3 .6-4.2 1.5" />
