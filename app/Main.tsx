@@ -9,7 +9,7 @@ const MAX_DISPLAY = 5
 export default function Home({ posts }) {
   return (
     <>
-      <div className="divide-y divide-gray-200 dark:divide-gray-700">
+      <div className="hand-divide-y">
         <div className="pt-8 pb-12 text-center md:pt-14 md:pb-16">
           <h1 className="font-hand hero-title text-[clamp(1.75rem,7vw,3.5rem)] leading-tight text-balance text-gray-900 dark:text-gray-100">
             pearls of{' '}
@@ -120,7 +120,7 @@ export default function Home({ posts }) {
             wisdom
           </h1>
         </div>
-        <ul className="divide-y divide-gray-200 dark:divide-gray-700">
+        <ul className="hand-divide-y">
           {!posts.length && 'No posts found.'}
           {posts.slice(0, MAX_DISPLAY).map((post) => {
             const { slug, date, title, summary, tags } = post
