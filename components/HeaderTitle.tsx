@@ -1,26 +1,27 @@
 import type { CSSProperties } from 'react'
 
-// Where each hand-drawn line sits around the title (% of its box) and which way it points
-// (degrees, 0 = right, clockwise).
-const LINES: [x: number, y: number, angle: number][] = [
+// Where each hand-drawn line sits around the title: an anchor on its box (%), pushed outward by
+// a fixed offset (em) so the gap to the text is the same on every side no matter how wide the
+// title is, and which way it points (degrees, 0 = right, clockwise).
+const LINES: [x: number, y: number, dx: number, dy: number, angle: number][] = [
   // left side
-  [-7, 50, 180],
-  [-4, 2, -155],
-  [-4, 98, 155],
+  [0, 50, -0.75, 0, 180],
+  [0, 0, -0.55, -0.2, -155],
+  [0, 100, -0.55, 0.2, 155],
   // right side
-  [107, 50, 0],
-  [104, 2, -25],
-  [104, 98, 25],
+  [100, 50, 0.75, 0, 0],
+  [100, 0, 0.55, -0.2, -25],
+  [100, 100, 0.55, 0.2, 25],
   // top
-  [18, -32, -105],
-  [40, -38, -95],
-  [62, -38, -85],
-  [84, -32, -75],
+  [18, 0, 0, -0.38, -105],
+  [40, 0, 0, -0.46, -95],
+  [62, 0, 0, -0.46, -85],
+  [84, 0, 0, -0.38, -75],
   // bottom
-  [18, 132, 105],
-  [40, 138, 95],
-  [62, 138, 85],
-  [84, 132, 75],
+  [18, 100, 0, 0.38, 105],
+  [40, 100, 0, 0.46, 95],
+  [62, 100, 0, 0.46, 85],
+  [84, 100, 0, 0.38, 75],
 ]
 
 // Slightly misshapen strokes so the lines look hand-drawn.
@@ -34,13 +35,19 @@ const STROKES = [
 const HeaderTitle = ({ title }: { title: string }) => (
   <span className="font-hand burst relative inline-block text-3xl text-gray-900 dark:text-gray-100">
     {title}
-    {LINES.map(([x, y, angle], i) => (
+    {LINES.map(([x, y, dx, dy, angle], i) => (
       <svg
         key={i}
         aria-hidden="true"
         viewBox="0 0 24 15"
         className="burst-arrow"
-        style={{ left: `${x}%`, top: `${y}%`, '--a': `${angle}deg` } as CSSProperties}
+        style={
+          {
+            left: `calc(${x}% + ${dx}em)`,
+            top: `calc(${y}% + ${dy}em)`,
+            '--a': `${angle}deg`,
+          } as CSSProperties
+        }
       >
         <path d={STROKES[i % STROKES.length]} />
       </svg>
