@@ -150,9 +150,9 @@ export default function ListLayoutWithTags({
 
   return (
     <>
-      <div>
+      <div className={hero ? 'hand-divide-y' : undefined}>
         {hero ? (
-          <div className="pt-8 pb-12 text-center md:pt-14 md:pb-16">{hero}</div>
+          <div className="pt-6 pb-8 text-center">{hero}</div>
         ) : (
           <div className="pt-6 pb-6">
             <h1 className="font-hand text-3xl leading-9 font-normal text-gray-900 sm:hidden sm:text-4xl sm:leading-10 md:text-6xl md:leading-14 dark:text-gray-100">
@@ -160,7 +160,7 @@ export default function ListLayoutWithTags({
             </h1>
           </div>
         )}
-        <div className="flex sm:space-x-24">
+        <div className={`flex sm:space-x-24 ${hero ? 'pt-6' : ''}`}>
           <div className="hand-rule-r hidden h-full max-w-[240px] min-w-[240px] sm:block">
             <nav className="max-h-screen overflow-auto pt-5 pr-8 pb-3" aria-label="Tags">
               <SidebarItem
