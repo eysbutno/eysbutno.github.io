@@ -12,7 +12,7 @@ const QMARKS = [
 
 export default function PearlsHero() {
   return (
-    <h1 className="font-hand hero-title text-3xl leading-9 text-balance text-gray-900 sm:text-4xl sm:leading-10 md:text-6xl md:leading-14 dark:text-gray-100">
+    <h1 className="font-hand hero-title text-3xl leading-9 text-balance text-gray-900 sm:text-4xl sm:leading-10 md:text-5xl md:leading-14 dark:text-gray-100">
       pearls of{' '}
       <span className="relative inline-block">
         questionable
