@@ -72,7 +72,7 @@ export default function Resume() {
           </a>
         </p>
         {updated && (
-          <p className="italic mt-1 text-center text-xs text-gray-500 dark:text-gray-400">
+          <p className="mt-1 text-center text-xs text-gray-500 italic">
             last updated: {updated.toLowerCase()}
           </p>
         )}
