@@ -134,6 +134,10 @@ int main() {
 }
 ```
 
+> [!NOTE]
+> 
+> If you don't want to type out `const std::pair<int, int> &a`, you can use `const auto &a` instead (C++ 14).
+
 Lambdas aren't limited to just writing anonymous functions though. You can
 actually assign them to a variable, allowing then to act like regular functions.
 The key difference that makes lambdas convenient is that lambdas can capture a specific
@@ -176,7 +180,7 @@ what I mean by this.
 #include <iostream>
 
 int main() {
-    auto gcd = [](int a, int b, auto self) -> void {
+    auto gcd = [](int a, int b, auto &&self) -> void {
         return b == 0 ? a : self(b, a % b, self);
     };
 
