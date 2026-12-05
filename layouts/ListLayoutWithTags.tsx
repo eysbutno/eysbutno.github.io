@@ -1,5 +1,6 @@
 'use client'
 
+import type { ReactNode } from 'react'
 import { usePathname } from 'next/navigation'
 import { slug } from 'github-slugger'
 import { formatDate } from 'pliny/utils/formatDate'
@@ -20,6 +21,7 @@ interface ListLayoutProps {
   title: string
   initialDisplayPosts?: CoreContent<Blog>[]
   pagination?: PaginationProps
+  hero?: ReactNode
 }
 
 function Pagination({ totalPages, currentPage }: PaginationProps) {
@@ -137,6 +139,7 @@ export default function ListLayoutWithTags({
   title,
   initialDisplayPosts = [],
   pagination,
+  hero,
 }: ListLayoutProps) {
   const pathname = usePathname()
   const tagCounts = tagData as Record<string, number>
@@ -148,11 +151,15 @@ export default function ListLayoutWithTags({
   return (
     <>
       <div>
-        <div className="pt-6 pb-6">
-          <h1 className="font-hand text-3xl leading-9 font-normal text-gray-900 sm:hidden sm:text-4xl sm:leading-10 md:text-6xl md:leading-14 dark:text-gray-100">
-            {title}
-          </h1>
-        </div>
+        {hero ? (
+          <div className="pt-8 pb-12 text-center md:pt-14 md:pb-16">{hero}</div>
+        ) : (
+          <div className="pt-6 pb-6">
+            <h1 className="font-hand text-3xl leading-9 font-normal text-gray-900 sm:hidden sm:text-4xl sm:leading-10 md:text-6xl md:leading-14 dark:text-gray-100">
+              {title}
+            </h1>
+          </div>
+        )}
         <div className="flex sm:space-x-24">
           <div className="hand-rule-r hidden h-full max-w-[240px] min-w-[240px] sm:block">
             <nav className="max-h-screen overflow-auto pt-5 pr-8 pb-3" aria-label="Tags">
