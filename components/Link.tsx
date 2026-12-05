@@ -2,7 +2,7 @@ import Link from 'next/link'
 import type { LinkProps } from 'next/link'
 import { AnchorHTMLAttributes } from 'react'
 
-const ArrowUpRight = () => (
+export const ArrowUpRight = () => (
   <svg
     aria-hidden="true"
     viewBox="0 0 24 24"

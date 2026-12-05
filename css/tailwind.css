@@ -607,3 +607,8 @@ input:-webkit-autofill:focus {
     pointer-events: none;
   }
 }
+
+/* resume page: wobbly arrows pointing down at the pdf */
+.resume-arrow {
+  transform: rotate(var(--r));
+}
