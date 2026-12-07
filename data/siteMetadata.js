@@ -9,7 +9,7 @@ const siteMetadata = {
   siteUrl: 'https://eysbutno.github.io',
   siteRepo: 'https://github.com/eysbutno/eysbutno.github.io',
   siteLogo: `${process.env.BASE_PATH ?? ''}/static/images/logo.png`,
-  socialBanner: `${process.env.BASE_PATH ?? ''}/static/images/twitter-card.png`,
+  socialBanner: `${process.env.BASE_PATH ?? ''}/static/images/social-card.png`,
   email: 'justinjiv1.0@gmail.com',
   github: 'https://github.com/eysbutno',
   locale: 'en-US',
