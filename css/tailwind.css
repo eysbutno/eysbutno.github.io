@@ -378,8 +378,8 @@ input:-webkit-autofill:focus {
   pointer-events: none;
   opacity: 0;
   transform: translate(-50%, -50%) rotate(var(--r));
-  animation: qpop 900ms ease-out both;
-  animation-delay: calc(1650ms + var(--i) * 110ms);
+  animation: qpop 1400ms ease-out both;
+  animation-delay: calc(1650ms + var(--i) * 160ms);
 }
 
 /* once the intro has played, the question marks only appear on hover */
@@ -387,9 +387,10 @@ input:-webkit-autofill:focus {
   animation: none;
 }
 
-.hero-title:hover .qmark {
-  animation: qpop-loop 1.4s ease-out infinite;
-  animation-delay: calc(var(--i) * 180ms);
+/* hover loop; PearlsHero.tsx keeps this class on after leaving until each pop has finished */
+.hero-title.q-loop .qmark {
+  animation: qpop-loop 2.2s ease-out infinite;
+  animation-delay: calc(var(--i) * 280ms);
 }
 
 @keyframes qpop {
@@ -433,7 +434,7 @@ input:-webkit-autofill:focus {
 @media (prefers-reduced-motion: reduce) {
   .burst:hover .burst-arrow,
   .qmark,
-  .hero-title:hover .qmark,
+  .hero-title.q-loop .qmark,
   .scribble[data-state] {
     animation: none;
   }
