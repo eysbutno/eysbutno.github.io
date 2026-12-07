@@ -315,8 +315,6 @@ input:-webkit-autofill:focus {
   overflow: visible;
   pointer-events: none;
   clip-path: inset(-60% 104% -60% -4%);
-  transition: clip-path 500ms cubic-bezier(0.65, 0, 0.35, 1);
-  animation: wipe-in-out 2.4s cubic-bezier(0.65, 0, 0.35, 1) 400ms backwards;
 
   & path {
     fill: none;
@@ -328,8 +326,17 @@ input:-webkit-autofill:focus {
   }
 }
 
-.hero-title:hover .scribble {
-  clip-path: inset(-60% -4% -60% -4%);
+/* state is set by PearlsHero.tsx; every wipe moves left to right */
+.scribble[data-state='intro'] {
+  animation: wipe-in-out 3.4s cubic-bezier(0.65, 0, 0.35, 1) 400ms backwards;
+}
+
+.scribble[data-state='in'] {
+  animation: wipe-in 850ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+.scribble[data-state='out'] {
+  animation: wipe-out 850ms cubic-bezier(0.65, 0, 0.35, 1) forwards;
 }
 
 /* on load: wipe in, hold, then wipe out to the right */
@@ -346,6 +353,24 @@ input:-webkit-autofill:focus {
   }
 }
 
+@keyframes wipe-in {
+  from {
+    clip-path: inset(-60% 104% -60% -4%);
+  }
+  to {
+    clip-path: inset(-60% -4% -60% -4%);
+  }
+}
+
+@keyframes wipe-out {
+  from {
+    clip-path: inset(-60% -4% -60% -4%);
+  }
+  to {
+    clip-path: inset(-60% -4% -60% 104%);
+  }
+}
+
 /* question marks pop around "questionable": once after the squiggle, then looping on hover */
 .qmark {
   position: absolute;
@@ -354,7 +379,12 @@ input:-webkit-autofill:focus {
   opacity: 0;
   transform: translate(-50%, -50%) rotate(var(--r));
   animation: qpop 900ms ease-out both;
-  animation-delay: calc(1300ms + var(--i) * 110ms);
+  animation-delay: calc(1650ms + var(--i) * 110ms);
+}
+
+/* once the intro has played, the question marks only appear on hover */
+.hero-title.intro-done .qmark {
+  animation: none;
 }
 
 .hero-title:hover .qmark {
@@ -404,9 +434,12 @@ input:-webkit-autofill:focus {
   .burst:hover .burst-arrow,
   .qmark,
   .hero-title:hover .qmark,
-  .scribble {
+  .scribble[data-state] {
     animation: none;
-    transition: none;
+  }
+
+  .scribble[data-state='in'] {
+    clip-path: inset(-60% -4% -60% -4%);
   }
 
   .qmark {
